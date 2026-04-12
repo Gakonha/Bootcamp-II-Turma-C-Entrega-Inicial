@@ -75,13 +75,3 @@ Antonio Vinicius de Medeiros
 * **Módulo Universal (UMD/CommonJS vs Browser):** O arquivo `app.js` utiliza condicionais estruturais (`if (typeof window !== 'undefined')` e `if (typeof module !== 'undefined')`). Isso soluciona o conflito de ecossistemas, permitindo que o exato mesmo arquivo seja carregado via tag `<script>` no navegador para interatividade, e ao mesmo tempo exportado via `module.exports` no ambiente Node.js para que o Jest possa consumi-lo e testá-lo.
 * **Manipulação de Dados de Formulário:** A extração das respostas do usuário não depende de inúmeras buscas de IDs no DOM. Em vez disso, utiliza a API nativa `FormData` instanciada a partir do evento de `submit`. Isso coleta automaticamente os valores (`value`) dos botões do tipo `radio` baseados no atributo `name`, tornando o processamento de dados mais eficiente e escalável caso novas perguntas precisem ser adicionadas.
 * **Prevenção de Recarregamento:** O evento de submissão do formulário possui o método `e.preventDefault()`, o que evita que o navegador faça um POST clássico e recarregue a página, simulando uma experiência fluida de Single Page Application (SPA) para mostrar o resultado dinamicamente na mesma tela.
-## Requisitos
-- Node.js e npm (para execução dos testes e lint).
-- Um navegador web moderno.
-
-## Instalação e Execução
-
-1. **Instalar Dependências:**
-   No diretório raiz do projeto, execute o comando para instalar Jest e ESLint:
-   ```bash
-   npm install
